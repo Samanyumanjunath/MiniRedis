@@ -1,9 +1,7 @@
 # Welcome to My Cpp Redis Server
 ***
 
-**Step‑by‑Step Video Tutorial:** Watch the full implementation from start to finish on YouTube:\
-[Build Your Own Redis Server in C++](https://youtube.com/playlist?list=PL6F3pyVdiAkfr4HaJXNrQDviFJNUWahgI&si=145SP0xehVBxciS0) \
-*The full playlist will be available on May 11.*
+
 
 ---
 
@@ -47,47 +45,6 @@ Data is automatically dumped to `dump.my_rdb` every 300 seconds and on graceful 
 
 ---
 
-## Installation
-This project uses a simple Makefile. Ensure you have a C++17 (or later) compiler.
-- `make`
-- `make clean`
-
-```bash
-# from project root
-make
-```
-
-Or compile manually:
-```bash
-g++ -std=c++17 -pthread -Iinclude src/*.cpp -o my_redis_server
-```
-
----
-
-## Usage
-After compiling the server, you can run it and use with client.
-
-### Running the Server
-
-Start the server on the default port (6379) or specify a port:
-
-```bash
-./my_redis_server            # listens on 6379
-./my_redis_server 6380       # listens on 6380
-```
-
-On startup, the server attempts to load `dump.my_rdb` if present:
-```
-Database Loaded From dump.my_rdb
-# or
-No dump found or load failed; starting with an empty database.
-```
-
-A background thread dumps the database every 5 minutes.
-
-To gracefully shutdown and persist immediately, press `Ctrl+C`.
-
----
 
 ### Using the Server
 
@@ -163,20 +120,10 @@ OK
 
 ---
 
-## Concepts & Use Cases
-
-Refer to [Concepts,UseCases&Tests.md](Concepts,UseCases&Tests.md) for a detailed description of the underlying concepts (TCP sockets, RESP, data structures, etc.) and real‑world usage scenarios for each command.
 
 ---
 
-## Testing
 
-You can verify functionality interactively or via scripts. See the test examples in `Concepts,UseCases&Tests.md` or use the provided `test_all.sh` script for end‑to‑end validation.
 
 ---
 
-### The Core Team
-Selcuk Ata Aksoy 
-
-<span><i>Made at <a href='https://qwasar.io'>Qwasar SV -- Software Engineering School</a></i></span>
-<span><img alt='Qwasar SV -- Software Engineering School's Logo' src='https://storage.googleapis.com/qwasar-public/qwasar-logo_50x50.png' width='20px' /></span>
